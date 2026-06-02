@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Ahmed Hashmi — Senior DevOps Engineer</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23000'/><text x='2' y='24' font-family='monospace' font-size='18' font-weight='900' fill='%23ffe033'>%3E_</text></svg>">
+<style>
+#home {
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  text-align:center; position:relative; overflow:hidden; background:var(--black);
+}
+
+/* animated yellow grid */
+#home::before {
+  content:''; position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(255,224,51,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,224,51,.03) 1px, transparent 1px);
+  background-size:55px 55px;
+  animation:gridScroll 25s linear infinite;
+}
+@keyframes gridScroll { 0%{background-position:0 0;} 100%{background-position:55px 55px;} }
+
+/* yellow core glow */
+.hero-glow {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-55%);
+  width:700px; height:500px; border-radius:50%;
+  background:radial-gradient(ellipse, rgba(255,224,51,.07) 0%, rgba(255,170,0,.03) 40%, transparent 70%);
+  animation:glowPulse 4s ease-in-out infinite; pointer-events:none;
+}
+
+/* sparkling particles */
+.sparks { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.spark {
+  position:absolute; width:3px; height:3px; border-radius:50%;
+  background:var(--yellow); box-shadow:0 0 6px var(--yellow), 0 0 12px rgba(255,224,51,.5);
+}
+.spark:nth-child(1)  { top:20%; left:15%; animation:particleFly 3s ease-in-out 0s   infinite; }
+.spark:nth-child(2)  { top:30%; left:80%; animation:particleFly 3.5s ease-in-out .5s infinite; }
+.spark:nth-child(3)  { top:70%; left:25%; animation:particleFly 4s ease-in-out 1s   infinite; }
+.spark:nth-child(4)  { top:60%; left:70%; animation:particleFly 2.8s ease-in-out .3s infinite; }
+.spark:nth-child(5)  { top:15%; left:55%; animation:particleFly 3.2s ease-in-out .8s infinite; }
+.spark:nth-child(6)  { top:80%; left:45%; animation:particleFly 3.8s ease-in-out 1.2s infinite; }
+.spark:nth-child(7)  { top:45%; left:10%; animation:particleFly 4.2s ease-in-out .2s infinite; }
+.spark:nth-child(8)  { top:25%; left:90%; animation:particleFly 3.6s ease-in-out .7s infinite; }
+.spark:nth-child(9)  { top:85%; left:65%; animation:particleFly 3.1s ease-in-out 1.5s infinite; }
+.spark:nth-child(10) { top:55%; left:35%; animation:particleFly 4.5s ease-in-out .4s infinite; }
+.spark:nth-child(11) { top:10%; left:40%; animation:particleFly 2.9s ease-in-out .9s infinite; }
+.spark:nth-child(12) { top:90%; left:20%; animation:particleFly 3.4s ease-in-out 1.1s infinite; }
+/* larger diamond sparks */
+.spark-big {
+  position:absolute; width:5px; height:5px; background:var(--yellow);
+  transform:rotate(45deg); box-shadow:0 0 8px var(--yellow), 0 0 20px rgba(255,224,51,.6);
+}
+.spark-big:nth-child(13) { top:35%; left:5%;  animation:particleFly 5s ease-in-out 0.6s infinite; }
+.spark-big:nth-child(14) { top:65%; left:92%; animation:particleFly 4.8s ease-in-out 1.3s infinite; }
+.spark-big:nth-child(15) { top:50%; left:50%; animation:particleFly 6s ease-in-out 0.1s infinite; }
+
+.hero-inner { position:relative; z-index:1; }
+
+.home-cmd {
+  font-family:var(--mono); font-size:1.3rem; color:var(--yellow);
+  margin-bottom:1.8rem; display:flex; align-items:center; justify-content:center; gap:.5rem;
+  opacity:0; animation:fadeIn .5s ease .2s forwards;
+  text-shadow:0 0 16px rgba(255,224,51,.5);
+}
+.home-cmd .dollar { font-size:1.4rem; }
+.home-cmd .cmd    { font-weight:700; }
+
+/* MAIN TITLE — neon yellow, big */
+.home-title {
+  font-family:var(--mono); font-size:clamp(3.4rem,8vw,6.8rem);
+  font-weight:900; line-height:1.0; letter-spacing:-2px;
+  margin-bottom:2rem;
+  background:linear-gradient(135deg, #ffe033 0%, #ffc107 50%, #ffaa00 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  animation:fadeUp .7s ease .35s both, shimmer 4s linear 1.5s infinite;
+  background-size:200% auto;
+}
+@keyframes shimmer { 0%{background-position:-200% center;} 100%{background-position:200% center;} }
+
+.home-title .cursor-lg {
+  display:inline-block; width:6px; height:.82em;
+  background:var(--yellow);
+  -webkit-text-fill-color: var(--yellow);
+  animation:blink .75s step-end infinite;
+  vertical-align:baseline; margin-left:4px;
+  box-shadow:0 0 18px var(--yellow), 0 0 36px rgba(255,224,51,.4);
+  border-radius:2px;
+}
+
+.home-desc {
+  font-size:clamp(1rem,2vw,1.18rem); color:var(--gray);
+  max-width:720px; margin:0 auto 3rem;
+  line-height:1.85; font-weight:400;
+  opacity:0; animation:fadeUp .7s ease .5s forwards;
+}
+
+/* floating badges */
+.home-badges {
+  display:flex; justify-content:center; gap:.8rem;
+  flex-wrap:wrap; margin-top:3rem;
+  opacity:0; animation:fadeUp .7s ease .65s forwards;
+}
+.home-badge {
+  font-family:var(--mono); font-size:.76rem;
+  background:rgba(255,224,51,.06); border:1px solid rgba(255,224,51,.25);
+  color:var(--yellow); padding:7px 18px; border-radius:20px;
+  display:flex; align-items:center; gap:7px;
+  animation:float 3s ease-in-out infinite;
+  transition:all .2s;
+  text-shadow:0 0 8px rgba(255,224,51,.4);
+}
+.home-badge:hover { background:rgba(255,224,51,.12); border-color:rgba(255,224,51,.5); transform:translateY(-3px); box-shadow:0 0 20px rgba(255,224,51,.15); }
+.home-badge:nth-child(2){animation-delay:.5s;}
+.home-badge:nth-child(3){animation-delay:1s;}
+.home-badge:nth-child(4){animation-delay:1.5s;}
+.home-badge .dot { width:7px; height:7px; border-radius:50%; background:var(--yellow); box-shadow:0 0 6px var(--yellow); }
+</style>
+</head>
+<body>
+
+<!-- <nav id="topnav">
+  <a class="nav-logo" href="index.html">&gt;_<span class="cursor-nav"></span></a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>-->
+
+<nav id="topnav">
+  <a class="nav-logo" href="index.html">&gt;_<span class="cursor-nav"></span></a>
+  <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="home">
+  <!-- bg effects -->
+  <div class="hero-glow"></div>
+  <div class="sparks">
+    <div class="spark"></div><div class="spark"></div><div class="spark"></div>
+    <div class="spark"></div><div class="spark"></div><div class="spark"></div>
+    <div class="spark"></div><div class="spark"></div><div class="spark"></div>
+    <div class="spark"></div><div class="spark"></div><div class="spark"></div>
+    <div class="spark-big"></div><div class="spark-big"></div><div class="spark-big"></div>
+  </div>
+
+  <div class="hero-inner container">
+    <div class="home-cmd">
+      <span class="dollar">$</span>
+      <span class="cmd" data-type="whoami" data-delay="300">whoami</span>
+    </div>
+
+    <h1 class="home-title">
+      Senior DevOps &amp;<br>Cloud Engineer<span class="cursor-lg"></span>
+    </h1>
+
+    <p class="home-desc">
+      Building resilient infrastructure from code to cloud. 4+ years automating CI/CD pipelines,
+      orchestrating containerized workloads, and architecting multi-cloud platforms at scale
+      across AWS, Oracle Cloud, Hetzner, Digital Ocean, and Azure.
+    </p>
+
+    <div class="home-badges">
+      <span class="home-badge"><span class="dot"></span>Linux Genie</span>
+      <span class="home-badge"><span class="dot"></span>Docker Ninja</span>
+      <span class="home-badge"><span class="dot"></span>Cloud / infrastructure Pro</span>
+      <span class="home-badge"><span class="dot"></span>Automation Guru</span>
+	  <span class="home-badge"><span class="dot"></span>Security Expert</span>
+	  <span class="home-badge"><span class="dot"></span>30+ Projects</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 <span>Muhammad Ahmed Hashmi</span> — Senior DevOps &amp; Cloud Engineer &nbsp;|&nbsp; Lahore, PK
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

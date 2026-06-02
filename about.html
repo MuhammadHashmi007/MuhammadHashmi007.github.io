@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Muhammad Ahmed Hashmi</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23000'/><text x='2' y='24' font-family='monospace' font-size='18' font-weight='900' fill='%23ffe033'>%3E_</text></svg>">
+<style>
+.bio-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:2.2rem 2.4rem;transition:border-color .3s,box-shadow .3s;}
+.bio-card:hover{border-color:rgba(255,224,51,.3);box-shadow:0 0 40px rgba(255,224,51,.06);}
+.bio-prompt{font-family:var(--mono);font-size:.95rem;color:var(--yellow);margin-bottom:1.4rem;display:flex;align-items:center;gap:.5rem;text-shadow:0 0 10px rgba(255,224,51,.4);}
+.bio-intro{color:var(--yellow);font-size:1.1rem;font-weight:700;margin-bottom:1.2rem;line-height:1.5;text-shadow:0 0 16px rgba(255,224,51,.3);}
+.bio-text{color:var(--text);font-size:.97rem;line-height:1.85;margin-bottom:1rem;}
+.stats-card,.spec-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:1.8rem;animation:borderGlow 5s ease-in-out infinite;transition:box-shadow .3s;}
+.stats-card:hover,.spec-card:hover{box-shadow:0 0 30px rgba(255,224,51,.08);}
+.stat-row{display:flex;justify-content:space-between;align-items:center;padding:.65rem 0;border-bottom:1px solid var(--border);font-size:.92rem;}
+.stat-row:last-child{border-bottom:none;}
+.stat-row .slabel{color:var(--gray);}
+.stat-row .sval{color:var(--yellow);font-family:var(--mono);font-weight:700;text-shadow:0 0 8px rgba(255,224,51,.4);}
+.spec-tags{display:flex;flex-wrap:wrap;gap:.5rem;}
+.spec-tag{font-size:.78rem;font-weight:500;padding:5px 14px;border-radius:20px;border:1px solid var(--border2);color:var(--text);background:var(--panel2);transition:all .2s;}
+.spec-tag:hover{border-color:rgba(255,224,51,.5);color:var(--yellow);background:rgba(255,224,51,.06);transform:translateY(-1px);}
+.tl-date{font-family:var(--mono);font-size:.72rem;color:var(--yellow);letter-spacing:1px;margin-bottom:.4rem;text-shadow:0 0 8px rgba(255,224,51,.4);}
+.tl-role{font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:.25rem;}
+.tl-company{font-family:var(--mono);font-size:.82rem;color:var(--blue);margin-bottom:.7rem;}
+.tl-desc{font-size:.92rem;color:var(--gray);line-height:1.75;}
+.tl-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem;}
+.tl-tag{font-family:var(--mono);font-size:.65rem;color:var(--yellow);border:1px solid rgba(255,224,51,.25);padding:3px 10px;border-radius:4px;background:rgba(255,224,51,.05);}
+.award-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.6rem;display:flex;align-items:center;gap:1rem;transition:all .25s;}
+.award-card:hover{border-color:rgba(255,224,51,.35);box-shadow:0 4px 20px rgba(255,224,51,.07);transform:translateY(-2px);}
+.award-icon{font-size:1.8rem;flex-shrink:0;}
+.award-title{font-weight:700;font-size:.95rem;color:var(--white);margin-bottom:.2rem;}
+.award-org{font-family:var(--mono);font-size:.76rem;color:var(--yellow);}
+.award-date{font-size:.76rem;color:var(--gray2);}
+</style>
+</head>
+<body>
+<!--<nav id="topnav">
+  <a class="nav-logo" href="index.html">&gt;_<span class="cursor-nav"></span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="about.html" class="active">About</a></li>
+    <li><a href="skills.html">Skills</a></li><li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+-->
+
+<nav id="topnav">
+  <a class="nav-logo" href="index.html">&gt;_<span class="cursor-nav"></span></a>
+  <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-content">
+  <div class="sec-banner">
+    <div class="container">
+      <div class="cmd-line"><span class="dollar">$</span> <span class="cmd-text">cat about.txt</span><span class="cursor-blink"></span></div>
+      <div class="sub">Displaying professional background and technical philosophy</div>
+      <div class="traffic-dots"><div class="tdot r"></div><div class="tdot y"></div><div class="tdot g"></div></div>
+    </div>
+  </div>
+
+  <div style="padding:4rem 0;background:var(--black);">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-7 reveal left">
+          <div class="bio-card">
+            <div class="bio-prompt"><span>$</span> <span>cat bio.txt</span></div>
+            <p class="bio-intro">Hello, I'm Muhammad Ahmed Hashmi — DevOps Engineer turning infrastructure into production-grade, automated reality.</p>
+            <p class="bio-text">I design, automate, and secure cloud infrastructure with a focus on reliability, scalability, and compliance. With 4+ years of experience across AWS and Oracle Cloud Infrastructure (OCI), I specialise in DevOps, Infrastructure as Code, CI/CD automation, and enterprise server security for regulated environments.</p>
+            <p class="bio-text">My core expertise covers Terraform, Docker, Jenkins, ELK Stack, Zabbix, and full Linux server management — building observable, hardened cloud systems aligned with HIPAA and SOC 2 compliance standards.</p>
+            <p class="bio-text">At PhishRod, I've managed production infrastructure for high-profile government and enterprise clients — including the <strong style="color:var(--yellow)">Ministry of Justice, State Bank of Pakistan, and Saudi Royal Guards</strong> — delivering containerised deployments, centralised monitoring, disaster recovery pipelines, and CIS Benchmark-compliant environments at scale. I have been recognised as <strong style="color:var(--yellow)">Employee of the Quarter and Employee of the Year</strong> for these contributions.</p>
+	</div>
+	</div>
+        <div class="col-lg-5">
+          <div class="stats-card mb-3 reveal right reveal-delay-1">
+            <div class="card-heading">Quick Stats</div>
+            <div class="stat-row"><span class="slabel">Experience</span><span class="sval">4+ years</span></div>
+            <div class="stat-row"><span class="slabel">Cloud Platforms</span><span class="sval">AWS, Oracle OCI</span></div>
+            <div class="stat-row"><span class="slabel">Servers Managed</span><span class="sval">200+ monitored</span></div>
+            <div class="stat-row"><span class="slabel">Websites Hosted</span><span class="sval">100+ HA</span></div>
+            <div class="stat-row"><span class="slabel">Current Role</span><span class="sval">Senior Devops Engineer</span></div>
+            <div class="stat-row"><span class="slabel">Education</span><span class="sval">BS-IT, UMT Lahore</span></div>
+            <div class="stat-row"><span class="slabel">Location</span><span class="sval">Lahore, PK</span></div>
+          </div>
+          <div class="spec-card reveal right reveal-delay-2">
+            <div class="card-heading">Specialisations</div>
+            <div class="spec-tags">
+              <span class="spec-tag">AWS Infrastructure</span>
+              <span class="spec-tag">Oracle OCI</span>
+              <span class="spec-tag">Terraform / IaC</span>
+              <span class="spec-tag">Docker</span>
+              <span class="spec-tag">Jenkins CI/CD</span>
+              <span class="spec-tag">ELK Stack</span>
+              <span class="spec-tag">Zabbix Monitoring</span>
+              <span class="spec-tag">Server Hardening</span>
+              <span class="spec-tag">HIPAA / SOC 2</span>
+              <span class="spec-tag">Bash Scripting</span>
+              <span class="spec-tag">Disaster Recovery</span>
+              <span class="spec-tag">Vulnerability Mgmt</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Work Experience Timeline -->
+  <div style="background:var(--bg);padding:4rem 0;border-top:1px solid rgba(255,224,51,.08);">
+    <div class="container">
+      <div class="reveal" style="text-align:center;margin-bottom:3rem;">
+        <h2 class="section-title-lg">Work Experience</h2>
+        <p class="section-sub">A track record of building, securing, and automating production-grade cloud systems</p>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="timeline">
+
+            <div class="timeline-item reveal reveal-delay-1">
+              <div class="tl-date">DEC 2022 — PRESENT</div>
+              <div class="tl-role">DevOps Engineer</div>
+              <div class="tl-company">PhishRod Private Ltd — Lahore</div>
+              <p class="tl-desc">Managing and provisioning cloud resources on AWS and Oracle Cloud (EC2, IAM, VCNs, storage). Building and maintaining infrastructure with Terraform for reproducible, scalable deployments. Implementing security best practices — firewalls, SELinux, identity management — and automating configurations via Bash/Batch scripting. Deploying PhishRod via Docker with Jenkins + AWS CodeCommit CI/CD pipelines. Integrated ELK Stack for centralised logging; APM and RUM for real-time performance monitoring. Delivering solutions to the Ministry of Justice, State Bank of Pakistan, and Saudi Royal Guards.</p>
+              <div class="tl-tags">
+                <span class="tl-tag">AWS</span><span class="tl-tag">Oracle OCI</span><span class="tl-tag">Terraform</span>
+                <span class="tl-tag">Docker</span><span class="tl-tag">Jenkins</span><span class="tl-tag">ELK Stack</span>
+                <span class="tl-tag">HIPAA / SOC 2</span>
+              </div>
+            </div>
+
+            <div class="timeline-item reveal reveal-delay-2">
+              <div class="tl-date">2021 — DEC 2022</div>
+              <div class="tl-role">System Engineer</div>
+              <div class="tl-company">PhishRod Private Ltd — Lahore</div>
+              <p class="tl-desc">Hardened and optimised AWS and Oracle Cloud servers with live log monitoring and performance tuning. Performed vulnerability scans and implemented remediations across the PhishRod application stack. Provided L2 support for HAProxy, Apache Tomcat, and Nginx; managed load balancing for high availability across 100+ websites. Developed custom Systemd services and configured Apache reverse proxies. Led AWS server migrations, OS upgrades, and end-to-end lifecycle management. Delivered technical solutions to key clients including Ministry of Justice, SBP, and Saudi Royal Guards.</p>
+              <div class="tl-tags">
+                <span class="tl-tag">Linux</span><span class="tl-tag">HAProxy</span><span class="tl-tag">Nginx</span>
+                <span class="tl-tag">Systemd</span><span class="tl-tag">AWS Migration</span><span class="tl-tag">Vulnerability Mgmt</span>
+              </div>
+            </div>
+
+            <div class="timeline-item reveal reveal-delay-3">
+              <div class="tl-date">AUG 2021 — DEC 2021</div>
+              <div class="tl-role">Associate DevOps Engineer</div>
+              <div class="tl-company">CyberWing Private Limited — Lahore</div>
+              <p class="tl-desc">Started professional DevOps career, gaining foundational experience in cloud infrastructure, CI/CD pipelines, and server management in an enterprise environment.</p>
+              <div class="tl-tags">
+                <span class="tl-tag">DevOps</span><span class="tl-tag">Cloud</span><span class="tl-tag">CI/CD</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</div>
+<footer>© 2026 <span>Muhammad Ahmed Hashmi</span> — DevOps Engineer &nbsp;|&nbsp; Lahore, PK</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
